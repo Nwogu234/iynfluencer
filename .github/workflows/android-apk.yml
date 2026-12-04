@@ -19,6 +19,8 @@ jobs:
         with:
           flutter-version: '3.19.6'
           channel: stable
+      # gradle.properties pins a Windows-only JDK path; drop it on the CI runner
+      - run: sed -i '/^org.gradle.java.home/d' android/gradle.properties
       - run: flutter pub get
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
